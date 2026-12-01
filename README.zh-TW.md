@@ -1,4 +1,4 @@
-# WPM Monitor v1.4.0
+# WPM Monitor v1.4.1
 
 繁體中文 · [English](README.md) · [版本下載](https://github.com/balla0603/WPM-Monitor/releases)
 
@@ -6,11 +6,11 @@ Windows 10／11 x64 免安裝打字監測工具，保留四頁圓角介面、繁
 
 ## 啟動與保留舊資料
 
-先從系統匣完全結束舊版，再執行 `WPM_Monitor_v1.4.0.exe`。不需要安裝執行環境；EXE 尚未數位簽章。
+先從系統匣完全結束舊版，再執行 `WPM_Monitor_v1.4.1.exe`。不需要安裝執行環境；EXE 尚未數位簽章。
 
 新版將每日聚合數據與設定存於 `%LOCALAPPDATA%\WPM Monitor 1.4\statistics.json`。首次啟動會讀取 v1.2／v1.3 資料，另建獨立的舊版資料集及逐位元組保留的快照。原有 `%LOCALAPPDATA%\WPM Monitor 1.2\statistics.json` 不會被修改。透過介面右上方「資料：v1.4／資料：舊版（獨立）」切換檢視與 CSV 匯出。沒有原始時間戳，無法把舊紀錄重新計算為新指標；兩者不合併。亦會匯入本機更早的 v1.1 JSON、Portable v2 JSON、v1.0 CSV，各自標記來源並獨立保存。重疊日期不跨版本相加；沒有速度分子或退格資料的格式不補猜數值。原始按鍵、時間及觀測時間保留。再次匯入會更新各來源的每日累計，不重複加總，並保留來源快照。
 
-可執行 WPM_Monitor_v1.4.0.exe --import-only，在不開啟視窗的情況下匯入／更新本機舊資料。總覽、趨勢與歷史頁均可透過「資料」按鈕查看已匯入的紀錄。
+可執行 WPM_Monitor_v1.4.1.exe --import-only，在不開啟視窗的情況下匯入／更新本機舊資料。總覽、趨勢與歷史頁均可透過「資料」按鈕查看已匯入的紀錄。
 
 預設監測只允許執行一份，包括正在執行的 v1.2／v1.3。開發測試可使用 `--data-dir <資料夾>`，這種模式不會匯入正式歷史。
 
@@ -50,7 +50,7 @@ go vet ./...
 $env:CGO_ENABLED='0'
 $env:GOOS='windows'
 $env:GOARCH='amd64'
-go build -trimpath -ldflags='-H=windowsgui -s -w' -o WPM_Monitor_v1.4.0.exe .
+go build -buildvcs=false -trimpath -ldflags='-H=windowsgui -s -w' -o WPM_Monitor_v1.4.1.exe .
 ```
 
 一般編譯不需要 Python 或 clang。只有重新產生圖示／資源時才需要 Python、Pillow 與 clang。實際執行過的測試、Windows 介面檢查及尚未驗證的範圍，列在 [VALIDATION.md](VALIDATION.md)。核心測試、實際介面檢查與實體鍵盤逐鍵驗證分開報告。

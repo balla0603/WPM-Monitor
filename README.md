@@ -1,4 +1,4 @@
-# WPM Monitor v1.4.0
+# WPM Monitor v1.4.1
 
 [繁體中文](README.zh-TW.md) · English · [Releases](https://github.com/balla0603/WPM-Monitor/releases)
 
@@ -6,11 +6,11 @@ A portable Windows 10/11 x64 typing monitor. Four rounded dashboard pages, Tradi
 
 ## Start and upgrade
 
-Exit the previous version through its tray menu, then launch `WPM_Monitor_v1.4.0.exe`. No runtime or installation is required. This is an unsigned application.
+Exit the previous version through its tray menu, then launch `WPM_Monitor_v1.4.1.exe`. No runtime or installation is required. This is an unsigned application.
 
 The new version writes only daily aggregate statistics and settings to `%LOCALAPPDATA%\WPM Monitor 1.4\statistics.json`. On first start it copies the v1.2/v1.3 aggregate file into a separate legacy dataset and creates a byte-preserving snapshot. The original `%LOCALAPPDATA%\WPM Monitor 1.2\statistics.json` is never modified. Use **Data: v1.4 / Data: legacy (separate)** to inspect or export either dataset. Older metrics cannot be recalculated without event timestamps; they are never pooled with v1.4. Older local v1.1 JSON, Portable v2 JSON and v1.0 CSV archives are also imported into individually labeled datasets. Overlapping dates are never summed across versions. Missing speed/correction fields remain unavailable; original counters, time and observed duration are retained. Re-import refreshes cumulative daily rows without adding them twice and preserves every source snapshot.
 
-Run WPM_Monitor_v1.4.0.exe --import-only to import/refresh local legacy files without opening any windows. Imported records are visible with the Data selector on Overview, Trends and History. Only one default monitor can run at once, including v1.2/v1.3. `--data-dir <folder>` is available for isolated development and verification; it does not import user history.
+Run WPM_Monitor_v1.4.1.exe --import-only to import/refresh local legacy files without opening any windows. Imported records are visible with the Data selector on Overview, Trends and History. Only one default monitor can run at once, including v1.2/v1.3. `--data-dir <folder>` is available for isolated development and verification; it does not import user history.
 
 ## What each speed means
 
@@ -46,7 +46,7 @@ go vet ./...
 $env:CGO_ENABLED='0'
 $env:GOOS='windows'
 $env:GOARCH='amd64'
-go build -trimpath -ldflags='-H=windowsgui -s -w' -o WPM_Monitor_v1.4.0.exe .
+go build -buildvcs=false -trimpath -ldflags='-H=windowsgui -s -w' -o WPM_Monitor_v1.4.1.exe .
 ```
 
 Linux/macOS can test the core and cross-compile with `GOOS=windows GOARCH=amd64 CGO_ENABLED=0`. Core tests, native Windows GUI checks and physical keyboard verification are different validation levels; see [VALIDATION.md](VALIDATION.md) for the observed checks and remaining limits.

@@ -1,11 +1,11 @@
-# v1.4.0 validation / 驗證範圍
+# v1.4.1 validation / 驗證範圍
 
 Validation date: 2026-12-01 (Asia/Taipei).
 
 ## Executed locally on Windows x64
 
 - Official Go 1.27.4 Windows/amd64 archive downloaded and checked against its official SHA256: `178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e`.
-- 29 automated tests passed, including native Win32 ABI/API availability and native callback payload copying. See `TEST_RESULTS.txt` in the Windows package for the final build's test output.
+- 30 automated tests passed, including native Win32 ABI/API availability and native callback payload copying. See `TEST_RESULTS.txt` in the Windows package for the final build's test output.
 - `go vet ./...` passed.
 - Native Windows x64 GUI-subsystem build completed with `CGO_ENABLED=0`; no installed .NET, Python, Go or external runtime is required to run the EXE.
 - A preview process was launched in a separate test-data folder during development. The user then stopped desktop interaction and requested no further GUI operation. This is process-launch evidence only, not a completed GUI acceptance test.
@@ -30,3 +30,5 @@ Validation date: 2026-12-01 (Asia/Taipei).
 - No image in this release is presented as an actual app screenshot; the icon is a graphic asset.
 
 核心測試與 Windows 原生建置已執行；依使用者要求，後續不操作桌面介面，因此不宣稱已完成介面／實體鍵盤驗收。原始舊資料留在原位，僅匯入每日聚合紀錄。實際本機匯入核對另存於使用者交付資料夾，不會放入公開原始碼或 Release。
+
+The v1.4.1 boundary regression verifies the first complete 10-second peak when no event arrives exactly on its boundary. The brute-force oracle now checks both event arrivals and the first eligible boundary. Builds disable VCS stamping so the source ZIP can reproduce the EXE byte for byte.

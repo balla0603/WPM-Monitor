@@ -14,7 +14,7 @@ im.save('app.ico',sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,
 ico=Path('app.ico').read_bytes();count=struct.unpack_from('<H',ico,4)[0];group=bytearray(ico[:6]);data={}
 for j in range(count):
  entry=ico[6+j*16:22+j*16];size,off=struct.unpack_from('<II',entry,8);data[j+1]=ico[off:off+size];group+=entry[:12]+struct.pack('<H',j+1)
-manifest=b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><assemblyIdentity version="1.4.0.0" processorArchitecture="amd64" name="WPMMonitor" type="win32"/><application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware><dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness></windowsSettings></application></assembly>'''
+manifest=b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><assemblyIdentity version="1.4.1.0" processorArchitecture="amd64" name="WPMMonitor" type="win32"/><application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware><dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness></windowsSettings></application></assembly>'''
 tree={3:{i:{1033:v} for i,v in data.items()},14:{101:{1033:bytes(group)}},24:{1:{1033:manifest}}}
 b=bytearray();fix=[]
 def alloc(n):

@@ -290,6 +290,17 @@ func (t *Tracker) event(date string, now float64, kind int) {
 		t.recent = nil
 		t.windowOverflow = false
 	} else {
+		// The first eligible window can end between two input arrivals. Once
+		// this connected interval confirms the boundary, consider it before
+		// pruning old events. Later maxima occur at event arrivals.
+		boundary := t.burstStart + windowSeconds
+		if t.last < boundary-1e-9 && now > boundary+1e-9 && !t.windowOverflow {
+			keys, _ := t.windowCounts(boundary)
+			if keys >= minimumKeys {
+				d.Peak = math.Max(d.Peak, gross(keys, windowSeconds))
+				d.PeakWindows++
+			}
+		}
 		// One right-endpoint credit per confirmed interval. The first event is
 		// counted in physical totals, never added to the speed numerator.
 		d.Active += gap

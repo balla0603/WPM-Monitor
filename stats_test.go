@@ -178,17 +178,34 @@ func TestSlidingPeakAgainstIndependentBruteForce(t *testing.T) {
 		}
 		events = append(events, e)
 		if now-start >= 10 {
-			var k int64
-			for _, a := range events {
-				if a.T > now-10 && a.T <= now {
-					k += a.Key
+			for _, end := range []float64{now, start + 10} {
+				var k int64
+				for _, a := range events {
+					if a.T > end-10+1e-9 && a.T <= end {
+						k += a.Key
+					}
 				}
-			}
-			if k >= 20 {
-				want = math.Max(want, float64(k)*1.2)
+				if k >= 20 {
+					want = math.Max(want, float64(k)*1.2)
+				}
 			}
 		}
 		near(t, s.day("d").Peak, want)
+	}
+}
+
+func TestSlidingPeakFirstCompleteBoundaryBetweenInputEvents(t *testing.T) {
+	s := fresh()
+	tr := Tracker{S: &s}
+	for i := 0; i < 100; i++ {
+		tr.event("d", float64(i)*.1, 0)
+	}
+	tr.event("d", 10.5, 0)
+	// At 10.0 s there are 99 keys in (0,10]; at 10.5 s only 95.
+	// The qualifying boundary must be considered even without an event there.
+	near(t, s.day("d").Peak, 118.8)
+	if s.day("d").sampleCount() != 1 {
+		t.Fatal("complete block not retained")
 	}
 }
 func TestFixedWindowBoundaryAndLiveSameBasis(t *testing.T) {

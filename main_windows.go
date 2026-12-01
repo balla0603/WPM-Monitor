@@ -1003,7 +1003,7 @@ func (c *Canvas) settings() {
 	c.text(40, 425, w-40, 33, tr("資料管理", "Data management"), 17, 600, fg, 0)
 	c.button(40, 467, 150, 36, tr("開啟資料夾", "Open data folder"), false, func() { call(sh, "ShellExecuteW", hwnd, up("open"), up(folder), 0, 0, 1) })
 	c.button(202, 467, 150, 36, tr("匯出 CSV", "Export CSV"), false, exportCSV)
-	c.text(40, 510, w-40, 23, tr("v1.4.0 · 僅存每日聚合統計；舊版資料獨立保留", "v1.4.0 · Daily aggregates only; legacy data kept separately"), 12, 400, muted, 0)
+	c.text(40, 510, w-40, 23, tr("v1.4.1 · 僅存每日聚合統計；舊版資料獨立保留", "v1.4.1 · Daily aggregates only; legacy data kept separately"), 12, 400, muted, 0)
 	label := tr("隱藏速度小工具", "Hide speed widget")
 	if store.WidgetHidden {
 		label = tr("顯示速度小工具", "Show speed widget")
@@ -1152,9 +1152,9 @@ func legacyRecordCount() int {
 }
 func windowTitle() string {
 	if isolated {
-		return "WPM Monitor v1.4.0 [Isolated test data]"
+		return "WPM Monitor v1.4.1 [Isolated test data]"
 	}
-	return "WPM Monitor v1.4.0"
+	return "WPM Monitor v1.4.1"
 }
 func startupError(err error) {
 	if importOnly {
