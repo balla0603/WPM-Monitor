@@ -1,0 +1,56 @@
+name: Build and publish a new Windows release
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wpm-release
+  cancel-in-progress: false
+
+jobs:
+  windows-release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Test, vet, build and package
+        shell: pwsh
+        run: ./build.ps1
+      - name: Publish without replacing an existing release or tag
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $version=(Get-Content VERSION -Raw).Trim()
+          $tag="v$version"
+          $releases=gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" | ConvertFrom-Json
+          if($LASTEXITCODE -ne 0){throw 'Cannot inspect existing releases'}
+          if($releases | Where-Object tag_name -eq $tag){throw 'Release already exists; refusing to replace it'}
+          $refs=gh api "repos/$env:GITHUB_REPOSITORY/git/matching-refs/tags/$tag" | ConvertFrom-Json
+          if($LASTEXITCODE -ne 0){throw 'Cannot inspect existing tags'}
+          if($refs | Where-Object ref -eq "refs/tags/$tag"){throw 'Tag already exists; refusing to replace it'}
+          $prefix="WPM_Monitor_v$version"
+          $assets=@("dist/$prefix.exe","dist/${prefix}_Windows_x64.zip","dist/${prefix}_Source.zip","dist/SHA256SUMS_v$version.txt",'dist/TEST_RESULTS.txt','dist/BUILD_TOOLCHAIN.txt')
+          foreach($line in Get-Content "dist/SHA256SUMS_v$version.txt"){
+            $hash,$name=$line -split '  ',2
+            if((Get-FileHash "dist/$name" -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash){throw "Checksum mismatch: $name"}
+          }
+          gh release create $tag --repo $env:GITHUB_REPOSITORY --draft --target $env:GITHUB_SHA --title "WPM Monitor $tag" --notes-file "RELEASE_NOTES_$tag.md" @assets
+          if($LASTEXITCODE -ne 0){throw 'Draft release upload failed'}
+          $uploaded=gh release view $tag --repo $env:GITHUB_REPOSITORY --json assets | ConvertFrom-Json
+          if($LASTEXITCODE -ne 0 -or $uploaded.assets.Count -ne $assets.Count){throw 'Release asset verification failed; leaving draft for review'}
+          gh release edit $tag --repo $env:GITHUB_REPOSITORY --draft=false --latest
+          if($LASTEXITCODE -ne 0){throw 'Release publication failed'}
